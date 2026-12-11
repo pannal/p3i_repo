@@ -4852,4 +4852,34 @@ Amlogic VNC server is a Virtual Network Computing (VNC) server for Amlogic devic
     </assets>
   </extension>
 </addon>
+
+<addon id="tools.jre.zulu" name="JRE for BD-J menus" version="666.21.3.2-p3i.1" provider-name="p3i, Team CoreELEC">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides/>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary>Zulu Java 8 for Blu-ray menus on p3i Amlogic-ng (ARM).</summary>
+    <description>
+Restart Kodi after installing or updating Java. Run this add-on to check the runtime and Blu-ray menu files.
+    </description>
+    <disclaimer>
+
+    </disclaimer>
+    <platform>linux</platform>
+    <news>
+666.21.3.2-p3i.1
+- Update Zulu Java to 8u514 for p3i Amlogic-ng (ARM).
+- Keep the Java launcher and libbluray paths available.
+- Leave cache cleanup to libbluray and retain support for older images.
+- Run the add-on to check installation. Restart Kodi after updating.
+    </news>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.png</fanart>
+    </assets>
+  </extension>
+</addon>
 </addons>
