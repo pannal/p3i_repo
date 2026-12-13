@@ -10,7 +10,6 @@ import hashlib
 import json
 import os
 import time
-from urllib.request import urlopen
 
 import xbmc
 import xbmcvfs
@@ -75,7 +74,7 @@ class Downloader:
         xbmc.sleep(500)
         start_time = time.time()
 
-        u = urlopen(url)
+        u = open_url(url)
         meta = u.info()
         meta_func = meta.getheaders if hasattr(meta, "getheaders") else meta.get_all
         meta_length = meta_func("Content-Length")

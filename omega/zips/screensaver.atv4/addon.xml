@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="screensaver.atv4" name="Aerial" version="3.1.0-p3i.1" provider-name="enen92, Jeremiah Steven Marquez">
+<addon id="screensaver.atv4" name="Aerial" version="3.1.0-p3i.2" provider-name="enen92, Jeremiah Steven Marquez">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
 	</requires>
@@ -17,7 +17,11 @@
 		<summary lang="es_ES">Protector de pantalla Apple TV para Kodi</summary>
 		<description lang="en_GB">This screensaver addon provides Apple TV aerial screensavers in Kodi</description>
     <description lang="es_ES">Este complemento habilita el protector de pantalla Aerial de Apple TV para Kodi</description>
-		<news>v3.1.0  (2026-10-16)
+		<news>v3.1.0-p3i.2  (2026-12-13)
+			- Fix playback and downloads of Apple Aerial videos over HTTPS
+			- Limit retries when a video fails to start
+
+		v3.1.0  (2026-10-16)
 			- Add optional seamless transitions on LibreELEC using FFmpeg Tools
 			- Preserve randomized playback for online and locally cached Aerials
 			- Fall back to the original playback path when FFmpeg is unavailable

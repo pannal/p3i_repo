@@ -8,17 +8,23 @@
 
 import json
 import os
+import shutil
 import tarfile
 from random import shuffle
-from urllib import request
 
 import xbmc
 import xbmcvfs
 
-from .commonatv import addon, addon_path, find_ranked_key_in_dict, compute_block_key_list
+from .commonatv import (
+    addon,
+    addon_path,
+    compute_block_key_list,
+    find_ranked_key_in_dict,
+    open_url,
+)
 
 # Apple's URL of the resources.tar file containing entries.json
-apple_resources_tar_url = "http://sylvan.apple.com/Aerials/resources-15.tar"
+apple_resources_tar_url = "https://sylvan.apple.com/Aerials/resources-15.tar"
 
 # Local temporary save location of the Apple TAR file
 apple_local_tar_path = os.path.join(addon_path, "resources.tar")
@@ -31,8 +37,8 @@ local_entries_json_path = os.path.join(addon_path, "resources", "entries.json")
 def get_latest_entries_from_apple():
     xbmc.log("Downloading the Apple Aerials resources.tar to disk", level=xbmc.LOGDEBUG)
 
-    # Alternatively, just use the HTTP link instead of HTTPS to download the TAR locally
-    request.urlretrieve(apple_resources_tar_url, apple_local_tar_path)
+    with open_url(apple_resources_tar_url) as response, open(apple_local_tar_path, "wb") as out_file:
+        shutil.copyfileobj(response, out_file)
     # https://www.tutorialspoint.com/How-are-files-extracted-from-a-tar-file-using-Python
     apple_tar = tarfile.open(apple_local_tar_path)
     xbmc.log("Extracting entries.json from resources.tar and placing in ./resources", level=xbmc.LOGDEBUG)
@@ -99,11 +105,6 @@ class AtvPlaylist:
                 # If the URL is empty/None, skip the rest of the loop
                 if not url:
                     continue
-
-                # If the URL contains HTTPS, we need revert to HTTP to avoid bad SSL cert
-                # NOTE: Old Apple URLs were HTTP, new URLs are HTTPS with a bad cert
-                if "https" in url:
-                    url = url.replace("https://", "http://")
 
                 # Get just the file's name, without the Apple HTTP URL part
                 file_name = url.split("/")[-1]

@@ -1,3 +1,7 @@
+v3.1.0-p3i.2  (2026-12-13)
+- Fix playback and downloads of Apple Aerial videos over HTTPS
+- Limit retries when a video fails to start
+
 v3.1.0  (2026-10-16)
 - Add optional seamless transitions on LibreELEC using FFmpeg Tools
 - Preserve randomized playback for online and locally cached Aerials
