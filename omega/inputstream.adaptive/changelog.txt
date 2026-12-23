@@ -1,3 +1,6 @@
+v21.5.26-p3i.2
+- Fix startup for ClearKey DASH streams that provide the key ID only in the selected MP4 track.
+
 v21.5.26-p3i.1
 - Update to upstream Omega 21.5.26
 - Retain p3i ClearKey CBCS and playback fixes
