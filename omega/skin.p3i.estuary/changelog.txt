@@ -1,3 +1,7 @@
+[B]8.8.30[/B]
+• Show the real speaker layout, such as 3.1, 6.0 or 5.1.2, in the playback overlay and Player Process Info when Kodi reports it
+• Media flags: show the real speaker layout (films already in the library need a refresh)
+
 [B]8.8.29[/B]
 • Show 6.0 audio correctly in the playback overlay and Player Process Info when Kodi reports the speaker layout
 
